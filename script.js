@@ -4,28 +4,44 @@ const particlePool = ["♥️", "🌸", "🌹", "💖", "✨", "❤️‍🔥"];
 // 1. GENTLY FLOATING PARTICLES (on the envelope screen while waiting)
 const envelope = document.getElementById('envelope');
 
-function createFloatingParticle() {
-    // Only add floating particles if the envelope is visible
+// Cover settings. The click animation is independent.
+const floatingSize = 'clamp(2.375rem, 3.5vw, 2.75rem)';
+const floatingIntervalMs = 360;
+const floatingDurationMs = 8000;
+
+// Space out consecutive emojis, especially on a narrow phone screen.
+let previousX = 30;
+function nextStartX() {
+    previousX = (previousX + 22 + Math.random() * 32) % 76;
+    return previousX;
+}
+
+function createFloatingParticle(progress = 0, startX = nextStartX()) {
     if (!envelope || envelope.style.display === 'none') return;
 
     const particle = document.createElement('div');
     particle.className = 'floating-particle';
-    particle.innerHTML = particlePool[Math.floor(Math.random() * particlePool.length)];
-    
-    // Set random start position
-    particle.style.left = Math.random() * 100 + 'vw';
-    particle.style.top = (Math.random() * 50) + 100 + 'vh'; // Starts below the screen
-    
-    envelope.appendChild(particle);
+    particle.setAttribute('aria-hidden', 'true');
+    particle.textContent = particlePool[Math.floor(Math.random() * particlePool.length)];
 
-    // Remove the element after its 10-second animation completes
-    setTimeout(() => {
-        particle.remove();
-    }, 10000);
+    // Start at the bottom edge. The existing CSS drifts each emoji to the right.
+    particle.style.left = startX + 'vw';
+    particle.style.top = '100%';
+    particle.style.fontSize = floatingSize;
+    particle.style.animationDuration = floatingDurationMs + 'ms';
+    particle.style.animationDelay = -(progress * floatingDurationMs) + 'ms';
+    particle.style.animationIterationCount = '1';
+    particle.addEventListener('animationend', () => particle.remove(), { once: true });
+    envelope.appendChild(particle);
 }
 
-// Start creating floating particles every 600ms
-const floatingInterval = setInterval(createFloatingParticle, 600);
+// Stagger five emojis so the first frame already has movement.
+createFloatingParticle(0.77, 8);
+createFloatingParticle(0.66, 65);
+createFloatingParticle(0.42, 0);
+createFloatingParticle(0.28, 68);
+createFloatingParticle(0.13, 30);
+const floatingInterval = setInterval(createFloatingParticle, floatingIntervalMs);
 
 
 // 2. THE EXPLOSION (on Click)
