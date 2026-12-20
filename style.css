@@ -497,3 +497,137 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media (max-width: 345px) {
     .mem-footer:has(.mem-pages:not([hidden])) .mem-action svg { display: none; }
 }
+
+/* Una rosa para ti — epílogo */
+#letter.hidden ~ #rosa { display: none; }
+#rosa, #rosa * { box-sizing: border-box; }
+#rosa {
+    --rp-ink: #ffd7b5;
+    --rp-tint: #ffa6aa;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #070204;
+    background-image: radial-gradient(ellipse at 50% 40%, #34060dc4, #17040890 34%, transparent 70%),
+                      linear-gradient(153deg,#100406,#050103 77%);
+    text-align: center;
+    color: var(--rp-ink);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    --rp-hand: 'Carta Cormorant', 'Baskerville', Georgia, serif;
+}
+.rp-layout {
+    width: min(100%, 760px);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: max(26px, 4svh) 0 max(38px, 5svh, env(safe-area-inset-bottom));
+    display: grid;
+    margin: 0 auto;
+    justify-items: center;
+    align-content: center;
+    grid-template-areas: "title" "flower" "math" "sign";
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(12px, 2.5svh, 36px);
+}
+#rosa .rp-title {
+    grid-area: title;
+    font: italic 400 clamp(2.7rem, min(13.6vw, 7.6svh), 5.7rem)/1.1 var(--rp-hand);
+    letter-spacing: -.036em;
+    color: #ffb1ae;
+    background: linear-gradient(105deg, #ffb1a0 3%, #ffdad1 48%, #ff8a98 98%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding: 0 .15em .1em;
+    margin: 0;
+}
+#rosa .rp-flower {
+    grid-area: flower;
+    width: min(97%, 47svh);
+    aspect-ratio: 1.11;
+    position: relative;
+    align-self: center;
+    touch-action: pan-y pinch-zoom;
+}
+.rp-flower::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: -8%;
+    background: radial-gradient(ellipse, #ea10302e, #9b091517 45%, transparent 70%);
+}
+#rosa canvas { display:block; position:relative; width:100%; height:100%; cursor:grab; touch-action: pan-y pinch-zoom; }
+#rosa canvas:active { cursor:grabbing; }
+#rosa .rp-math { grid-area: math; width: min(92%, 47svh); height:auto; overflow:visible; }
+#rosa .rp-monogram { grid-area: sign; display:flex; align-items:center; justify-content:center; }
+.rp-monogram svg { color: var(--rp-ink); width: clamp(122px, min(41vw, 18svh), 220px); overflow:visible; }
+.rp-monogram::after, .rp-monogram::before {
+    content: ""; display: block;
+    width: clamp(22px, 9vw, 90px);
+    height: 1px;
+    background: linear-gradient(90deg,transparent,#fcbb9566);
+}
+.rp-monogram::after { transform:scaleX(-1); }
+.rp-dust { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.rp-dust i {
+    display: block; position: absolute; border-radius: 100%; width: var(--s); height: var(--s);
+    background: #ffdaba; box-shadow: 0 0 5px 1px #e8653a73;
+    animation: rpDrift var(--period) var(--phase) ease-in-out infinite alternate;
+}
+@keyframes rpDrift {
+    from { opacity: .12; transform:translate(-3px, 8px); }
+    to { opacity: .75; transform:translate(4px, -14px); }
+}
+.rp-controls {
+    position: absolute; right: max(12px, 2vw); bottom: max(10px, 1.8svh, env(safe-area-inset-bottom));
+    display: flex; justify-content:center;
+}
+#rosa button {
+    display:grid; place-items:center; cursor:pointer; background:none; color:var(--rp-ink);
+    width:44px; height:44px; margin:0; border:0; border-radius:50%; padding:0; opacity:.68;
+    transition: opacity .25s, background-color .25s;
+}
+#rosa button svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+#rosa button:hover, #rosa button:focus-visible { opacity:1; background-color: #ffc49a17; }
+#rosa button:focus-visible { outline: 1px solid currentColor; }
+#rosa .rp-run, #rosa.rp-still .rp-pause { display:none; }
+#rosa.rp-still .rp-run { display:block; }
+#rosa:not(.rp-ready) .rp-monogram path { stroke-dasharray:1; stroke-dashoffset:1; }
+#rosa.rp-live:not(.rp-sign) .rp-monogram path { animation-play-state: paused !important; }
+#rosa.rp-live .rp-monogram path {
+    stroke-dasharray:1; animation: rpStroke .93s linear both;
+}
+#rosa.rp-live .rp-monogram path:nth-child(1) { animation-duration:.62s; animation-delay:1.18s; }
+#rosa.rp-live .rp-monogram path:nth-child(2) { animation-delay:1.73s; }
+#rosa.rp-live .rp-monogram path:nth-child(3) { animation-duration:.39s; animation-delay:2.7s; }
+#rosa.rp-live .rp-monogram path:nth-child(4) { animation-duration:1.33s; animation-delay:3.2s; }
+#rosa.rp-live .rp-monogram path:nth-child(5) { animation-duration:.84s; animation-delay:4.65s; }
+@keyframes rpStroke { from {stroke-dashoffset:1;} to {stroke-dashoffset:0;} }
+#rosa.rp-live .rp-row { animation: rpDevelop 1.2s ease-out calc(.12s + var(--i) * .24s) backwards; }
+@keyframes rpDevelop { from {opacity:0;} to {opacity:1;} }
+#rosa:is(.rp-away,.rp-still) * { animation-play-state:paused !important; }
+#rosa.rp-still:not(.rp-live) .rp-dust i { opacity: .4; animation: none; }
+@media (max-width: 699px) {
+    .rp-controls { justify-content:space-between; inset: auto 10px max(13px, 3.8svh, env(safe-area-inset-bottom)); pointer-events:none; }
+    #rosa button { pointer-events:auto; }
+}
+@media (orientation: portrait) and (max-height: 665px) {
+    .rp-layout { padding: 3svh 0; row-gap: 2.1svh; }
+    #rosa .rp-math { width: min(92%, 51svh); }
+}
+@media (min-width: 880px) and (min-aspect-ratio: 6/5), (orientation: landscape) and (max-height: 610px) {
+    #rosa { background-image: radial-gradient(ellipse at 30% 50%,#38060dbf, #1c050968 34%, transparent 70%),linear-gradient(115deg,#0b0204,#080304); }
+    .rp-layout {
+        width:min(94%, 1540px, 171svh); padding: 5.5svh 0;
+        grid-template-columns: 53fr 47fr;
+        grid-template-areas: "flower title" "flower math" "flower sign";
+        row-gap: min(3.35vw, 5.5svh);
+    }
+    #rosa .rp-title { font-size:clamp(2.1rem, min(5.9vw, 9.6svh), 6.25rem); }
+    #rosa .rp-flower { width:100%; }
+    #rosa .rp-math { width:min(86%, 65svh); }
+    .rp-monogram svg { width:min(16vw, 24svh); }
+    .rp-monogram::before,.rp-monogram::after { width:min(7vw, 13svh); }
+    .rp-controls { left:auto; bottom:max(4px, 1.5svh); right:1.55vw; }
+}
