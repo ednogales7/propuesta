@@ -1,0 +1,8 @@
+---
+layout: null
+---
+{% assign base = page.dir | default: '/' %}
+{% assign photos = site.static_files | where_exp: "item", "item.path contains '/fotos/'" %}
+[
+{% for photo in photos %}  {{ photo.path | remove_first: base | jsonify }}{% unless forloop.last %},{% endunless %}
+{% endfor %}]
